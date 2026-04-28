@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/icons/logo.png" />
+  <meta name="description" content="Mega Tools is a comprehensive suite of online tools including CSV viewer, Excel editor, PDF tools, Invoice maker, JSON editor, QR generator, and more. All in one professional dashboard." />
+  <meta name="keywords" content="productivity tools, csv viewer, excel viewer, pdf viewer, invoice maker, json editor, xml viewer, qr generator, image editor, audio player, video player" />
+  <meta name="author" content="Shaheel Hassan" />
+  <title>Mega Tools | All-in-One Productivity Dashboard</title>
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mega Tools | All-in-One Productivity Dashboard" />
+  <meta property="og:description" content="Professional-grade productivity toolkit with 12+ modules. Fast, secure, and user-friendly." />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Mega Tools | All-in-One Productivity Dashboard" />
+  <meta property="twitter:description" content="Professional-grade productivity toolkit with 12+ modules. Fast, secure, and user-friendly." />
+
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://megatools.example.com/" />
+
+  <!-- JSON-LD Structured Data for Google Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mega Tools Dashboard",
+    "url": "https://megatools.example.com/",
+    "description": "A comprehensive suite of productivity and utility tools including JSON, XML, CSV, PDF, and Media tools.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "Shaheel Hassan"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "JSON Editor with Syntax Validation",
+      "XML Viewer and Formatter",
+      "Live Invoice Generator with Templates",
+      "Secure PDF and Document Viewers",
+      "Audio Player with Spectrum Visualizer",
+      "QR Code Generator with Customization",
+      "Image Editor with Real-time Filters"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="assets/css/dev.css" rel="stylesheet" />
+  <link href="assets/css/search.css" rel="stylesheet" />
+  <link href="assets/css/donate.css" rel="stylesheet" />
+  <link href="assets/css/toast.css" rel="stylesheet" />
+  <link href="assets/css/csv.css" rel="stylesheet" />
+  <link href="assets/css/viewers.css" rel="stylesheet" />
+  <link href="assets/css/calculator.css" rel="stylesheet" />
+  <link href="assets/css/pdf.css" rel="stylesheet" />
+  <link href="assets/css/excel.css" rel="stylesheet" />
+  <link href="assets/css/ppt.css" rel="stylesheet" />
+  <link href="assets/css/editor.css" rel="stylesheet" />
+  <link href="assets/css/audio.css" rel="stylesheet" />
+  <link href="assets/css/video.css" rel="stylesheet" />
+  <link href="assets/css/invoice.css" rel="stylesheet" />
+  <link href="assets/css/xml.css" rel="stylesheet" />
+  <link href="assets/css/json.css" rel="stylesheet" />
+  <link href="assets/css/qr.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <div class="app-wrapper">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+          <img src="assets/icons/logo.png" alt="Mega Tools" class="sidebar-brand-img" />
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a class="nav-item" data-page="csv" data-label="CSV View" id="nav-csv">
+          <span class="nav-icon"><i class="fi fi-rr-table"></i></span>
+          <span class="nav-label">CSV View</span>
+        </a>
+
+        <a class="nav-item" data-page="pdf" data-label="PDF Viewer" id="nav-pdf">
+          <span class="nav-icon"><i class="fi fi-rr-file-pdf"></i></span>
+          <span class="nav-label">PDF Viewer</span>
+        </a>
+
+        <a class="nav-item" data-page="excel" data-label="Excel Viewer" id="nav-excel">
+          <span class="nav-icon"><i class="fi fi-rr-grid"></i></span>
+          <span class="nav-label">Excel Viewer</span>
+        </a>
+
+        <a class="nav-item" data-page="ppt" data-label="PPT Viewer" id="nav-ppt">
+          <span class="nav-icon"><i class="fi fi-rr-presentation"></i></span>
+          <span class="nav-label">PPT Viewer</span>
+        </a>
+
+        <a class="nav-item" data-page="calc" data-label="Calculator" id="nav-calc">
+          <span class="nav-icon"><i class="fi fi-rr-calculator"></i></span>
+          <span class="nav-label">Calculator</span>
+        </a>
+        <a class="nav-item" data-page="editor" data-label="Image Editor" id="nav-editor">
+          <span class="nav-icon"><i class="fi fi-rr-picture"></i></span>
+          <span class="nav-label">Image Editor</span>
+        </a>
+        <a class="nav-item" data-page="audio" data-label="Audio Player" id="nav-audio">
+          <span class="nav-icon"><i class="fi fi-rr-music"></i></span>
+          <span class="nav-label">Audio Player</span>
+        </a>
+        <a class="nav-item" data-page="video" data-label="Video Player" id="nav-video">
+          <span class="nav-icon"><i class="fi fi-rr-play-alt"></i></span>
+          <span class="nav-label">Video Player</span>
+        </a>
+        <a class="nav-item" data-page="invoice" data-label="Invoice Maker" id="nav-invoice">
+          <span class="nav-icon"><i class="fi fi-rr-file-invoice"></i></span>
+          <span class="nav-label">Invoice Maker</span>
+        </a>
+        <a class="nav-item" data-page="xml" data-label="XML Viewer" id="nav-xml">
+          <span class="nav-icon"><i class="fi fi-rr-brackets-curly"></i></span>
+          <span class="nav-label">XML Viewer</span>
+        </a>
+        <a class="nav-item" data-page="json" data-label="JSON Editor" id="nav-json">
+          <span class="nav-icon"><i class="fi fi-rr-square-code"></i></span>
+          <span class="nav-label">JSON Editor</span>
+        </a>
+        <a class="nav-item" data-page="qr" data-label="QR Generator" id="nav-qr">
+          <span class="nav-icon"><i class="fi fi-rr-qrcode"></i></span>
+          <span class="nav-label">QR Generator</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-btn theme-toggle" id="themeToggle" title="Toggle Theme">
+          <i class="fi fi-rr-moon"></i>
+        </button>
+        <button class="footer-btn donate-toggle" id="donateToggle" title="Donate Crypto">
+          <i class="fi fi-rr-heart"></i>
+        </button>
+      </div>
+
+      <button class="sidebar-rail-toggle" id="sidebarRailToggle" aria-label="Toggle Sidebar">
+        <img src="assets/icons/toggle.png" alt="Toggle" />
+      </button>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="toggle-btn mobile-only" id="sidebarToggle" aria-label="Toggle Sidebar">
+          <i class="fi fi-rr-menu-burger"></i>
+        </button>
+
+        <div class="topbar-breadcrumb">
+          <i class="fi fi-rr-home" style="font-size:14px; color:var(--text-muted);"></i>
+          <span class="separator">/</span>
+          <span class="page-title" id="pageTitle">Dashboard</span>
+        </div>
+
+        <div class="topbar-search">
+          <div class="search-input-wrap">
+            <i class="fi fi-rr-search"></i>
+            <input type="text" id="globalSearch" placeholder="Search for tools... (e.g. JSON, PDF)" autocomplete="off">
+            <span class="search-shortcut">⌘</span>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+
+      </header>
+
+      <main class="content-area" id="contentArea">
+
+        <div class="page-view welcome-page" id="page-home">
+          <div class="welcome-kpi-wrap">
+            <div class="welcome-kpi-heading">
+              <h1>Mega Tools</h1>
+
+            </div>
+            <div class="kpi-grid" role="list">
+              <button class="kpi-card grid-col-2" data-nav="csv" data-label="CSV View" aria-label="Open CSV Viewer and Editor - Professional data processing tool">
+                <i class="fi fi-rr-table" aria-hidden="true"></i>
+                <span class="kpi-title">CSV View</span>
+                <span class="kpi-desc">View &amp; edit CSV files inline</span>
+              </button>
+              <button class="kpi-card" data-nav="excel" data-label="Excel Viewer" aria-label="Open Excel Online Viewer - Supports XLSX and XLS formats">
+                <i class="fi fi-rr-grid" aria-hidden="true"></i>
+                <span class="kpi-title">Excel Viewer</span>
+                <span class="kpi-desc">Open .xlsx spreadsheets</span>
+              </button>
+              <button class="kpi-card" data-nav="pdf" data-label="PDF Viewer" aria-label="Open PDF Reader - Secure document viewing">
+                <i class="fi fi-rr-file-pdf" aria-hidden="true"></i>
+                <span class="kpi-title">PDF Viewer</span>
+                <span class="kpi-desc">View PDF documents</span>
+              </button>
+              <button class="kpi-card grid-row-2" data-nav="editor" data-label="Image Editor" aria-label="Open Advanced Image Editor - Filters, cropping and retouching">
+                <i class="fi fi-rr-picture" aria-hidden="true"></i>
+                <span class="kpi-title">Image Editor</span>
+                <span class="kpi-desc">Advanced filters, cropping, and real-time enhancements for your images</span>
+              </button>
+              <button class="kpi-card" data-nav="ppt" data-label="PPT Viewer" aria-label="Open PowerPoint Viewer - Present PPTX files">
+                <i class="fi fi-rr-presentation" aria-hidden="true"></i>
+                <span class="kpi-title">PPT Viewer</span>
+                <span class="kpi-desc">Open .pptx presentations</span>
+              </button>
+              <button class="kpi-card" data-nav="calc" data-label="Calculator" aria-label="Open Scientific Calculator - Complex math equations and formulas">
+                <i class="fi fi-rr-calculator" aria-hidden="true"></i>
+                <span class="kpi-title">Scientific Calc</span>
+                <span class="kpi-desc">Advanced math solver</span>
+              </button>
+              <button class="kpi-card grid-col-2" data-nav="video" data-label="Video Player" aria-label="Open Video Player - HQ hardware accelerated playback">
+                <i class="fi fi-rr-play-alt" aria-hidden="true"></i>
+                <span class="kpi-title">Video Player</span>
+                <span class="kpi-desc">Secure Video Suite with hardware acceleration</span>
+              </button>
+              <button class="kpi-card" data-nav="audio" data-label="Audio Player" aria-label="Open Audio Player - Music player with spectrum visualizer">
+                <i class="fi fi-rr-music" aria-hidden="true"></i>
+                <span class="kpi-title">Audio Player</span>
+                <span class="kpi-desc">Music &amp; Visualizer</span>
+              </button>
+              <button class="kpi-card grid-col-2" data-nav="invoice" data-label="Invoice Maker" aria-label="Open Professional Invoice Generator - Business billing templates">
+                <i class="fi fi-rr-file-invoice" aria-hidden="true"></i>
+                <span class="kpi-title">Invoice Maker</span>
+                <span class="kpi-desc">Professional Billing with automated templates and branding</span>
+              </button>
+              <button class="kpi-card" data-nav="xml" data-label="XML Viewer" aria-label="Open XML Viewer and Formatter - Structure validation">
+                <i class="fi fi-rr-brackets-curly" aria-hidden="true"></i>
+                <span class="kpi-title">XML Viewer</span>
+                <span class="kpi-desc">Parse &amp; Edit XML</span>
+              </button>
+              <button class="kpi-card" data-nav="json" data-label="JSON Editor" aria-label="Open JSON Editor and Beautifier - Code validation tool">
+                <i class="fi fi-rr-square-code" aria-hidden="true"></i>
+                <span class="kpi-title">JSON Editor</span>
+                <span class="kpi-desc">Build &amp; Fix JSON</span>
+              </button>
+              <button class="kpi-card" data-nav="qr" data-label="QR Generator" aria-label="Open QR Code Generator - Custom codes with logos">
+                <i class="fi fi-rr-qrcode" aria-hidden="true"></i>
+                <span class="kpi-title">QR Generator</span>
+                <span class="kpi-desc">Create Custom Codes</span>
+              </button>
+            </div>
+            
+            <!-- Hidden SEO-Rich Content for Search Engines -->
+            <div class="sr-only" aria-hidden="true">
+              <h2>Mega Tools: The Ultimate Online Utility Suite</h2>
+              <p>Explore our free online productivity tools including a robust CSV viewer and editor, 
+              XLSX and Excel document reader, high-security PDF viewer, professional Invoice generator 
+              for small businesses, and a PowerPoint (PPTX) presentation tool.</p>
+              <p>Our creative suite features an advanced image editor with real-time filters, 
+              a hardware-accelerated video player, and an audio player with music spectrum 
+              visualizers. For developers, we offer premium JSON and XML formatting and editing 
+              with syntax validation, plus a custom QR code generator for marketing and business use.</p>
+              <h3>Keywords:</h3>
+              <ul>
+                <li>Online CSV Editor</li>
+                <li>Free Excel Viewer</li>
+                <li>Secure PDF Reader</li>
+                <li>Invoice Maker with Templates</li>
+                <li>JSON Beautifier and Validator</li>
+                <li>Custom QR Code Creator</li>
+                <li>Online Photo Editor and Retoucher</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-csv">
+          <div class="csv-page">
+
+            <div class="csv-toolbar">
+              <div class="csv-file-info">
+                <i class="fi fi-rr-table"></i>
+                <span class="csv-filename" id="csvFilename">No file loaded</span>
+                <span class="csv-meta" id="csvMeta"></span>
+              </div>
+              <div class="csv-actions">
+                <label class="csv-btn csv-btn-ghost" for="csvFileInput">
+                  <i class="fi fi-rr-upload"></i> Open CSV
+                </label>
+                <input type="file" id="csvFileInput" accept=".csv" hidden />
+                <div class="csv-divider"></div>
+                <button class="csv-btn csv-btn-ghost" id="csvUndo" disabled title="Undo (Ctrl+Z)">
+                  <i class="fi fi-rr-rotate-left"></i> Undo
+                </button>
+                <button class="csv-btn csv-btn-ghost" id="csvRedo" disabled title="Redo (Ctrl+Y)">
+                  <i class="fi fi-rr-rotate-right"></i> Redo
+                </button>
+                <div class="csv-divider"></div>
+                <button class="csv-btn csv-btn-ghost" id="csvAddRow">
+                  <i class="fi fi-rr-plus"></i> Add Row
+                </button>
+                <button class="csv-btn csv-btn-ghost" id="csvAddCol">
+                  <i class="fi fi-rr-columns"></i> Add Column
+                </button>
+                <button class="csv-btn csv-btn-danger" id="csvDeleteRow" disabled>
+                  <i class="fi fi-rr-trash"></i> Delete Row
+                </button>
+                <div class="csv-divider"></div>
+                <button class="csv-btn csv-btn-primary" id="csvDownload">
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+
+            <div class="csv-drop-zone" id="csvDropZone">
+              <i class="fi fi-rr-upload"></i>
+              <h3>Open a CSV file to get started</h3>
+              <p>Drag &amp; drop your file here, or click the button below to browse</p>
+              <label class="csv-btn csv-btn-primary" for="csvFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse File
+              </label>
+            </div>
+
+            <div class="csv-table-area" id="csvTableArea">
+              <div class="csv-table-scroll">
+                <table class="csv-table">
+                  <thead id="csvThead"></thead>
+                  <tbody id="csvTbody"></tbody>
+                </table>
+              </div>
+              <div class="csv-statusbar">
+                <div class="status-chip">
+                  <i class="fi fi-rr-info"></i>
+                  <span id="csvStatusText">Ready</span>
+                </div>
+                <div class="status-chip" style="margin-left:auto; gap:8px;">
+                  <span class="autosave-label" id="csvAutoSaveLabel"></span>
+                  <span class="modified-badge" id="csvModifiedBadge">
+                    <i class="fi fi-rr-pencil" style="font-size:9px;"></i> Unsaved
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-view" id="page-pdf">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-file-pdf" style="color:#ef4444"></i>
+                <span class="vw-filename" id="pdfFilename">No file loaded</span>
+                <span class="vw-meta" id="pdfMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="pdfFileInput">
+                  <i class="fi fi-rr-upload"></i> Open PDF
+                </label>
+                <input type="file" id="pdfFileInput" accept=".pdf" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="pdfZoomOut" title="Zoom Out">
+                  <i class="fi fi-rr-zoom-out"></i>
+                </button>
+                <span class="vw-zoom-display" id="pdfZoomLevel">100%</span>
+                <button class="vw-btn vw-btn-ghost" id="pdfZoomIn" title="Zoom In">
+                  <i class="fi fi-rr-zoom-in"></i>
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="pdfRotate" title="Rotate">
+                  <i class="fi fi-rr-redo"></i>
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="pdfFullscreen" title="Fullscreen">
+                  <i class="fi fi-rr-expand"></i> Fullscreen
+                </button>
+                <button class="vw-btn vw-btn-primary" id="pdfDownload" disabled>
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+            <div class="vw-drop-zone" id="pdfDropZone">
+              <i class="fi fi-rr-file-pdf" style="color:#ef4444"></i>
+              <h3>Open a PDF file to get started</h3>
+              <p>Drag &amp; drop your file here, or click the button below to browse</p>
+              <label class="vw-btn vw-btn-primary" for="pdfFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse File
+              </label>
+            </div>
+            <div class="pdf-viewer-area" id="pdfViewerArea">
+              <div class="pdf-frame-wrap" id="pdfFrameWrap">
+                <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+              </div>
+            </div>
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="pdfStatusText">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-excel">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-grid" style="color:#16a34a"></i>
+                <span class="vw-filename" id="excelFilename">No file loaded</span>
+                <span class="vw-meta" id="excelMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="excelFileInput">
+                  <i class="fi fi-rr-upload"></i> Open Excel
+                </label>
+                <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="excelUndo" disabled title="Undo (Ctrl+Z)">
+                  <i class="fi fi-rr-rotate-left"></i> Undo
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="excelRedo" disabled title="Redo (Ctrl+Y)">
+                  <i class="fi fi-rr-rotate-right"></i> Redo
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="excelAddRow">
+                  <i class="fi fi-rr-plus"></i> Add Row
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="excelAddCol">
+                  <i class="fi fi-rr-columns"></i> Add Column
+                </button>
+                <button class="vw-btn vw-btn-danger" id="excelDeleteRow" disabled>
+                  <i class="fi fi-rr-trash"></i> Delete Row
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-primary" id="excelDownload">
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+            <div class="vw-drop-zone" id="excelDropZone">
+              <i class="fi fi-rr-grid" style="color:#16a34a"></i>
+              <h3>Open an Excel file to get started</h3>
+              <p>Supports .xlsx and .xls &mdash; Drag &amp; drop or browse</p>
+              <label class="vw-btn vw-btn-primary" for="excelFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse File
+              </label>
+            </div>
+            <div class="excel-table-area" id="excelTableArea">
+              <div class="excel-sheets-bar" id="excelSheetsBar"></div>
+              <div class="excel-table-scroll">
+                <table class="excel-table">
+                  <thead id="excelThead"></thead>
+                  <tbody id="excelTbody"></tbody>
+                </table>
+              </div>
+              <div class="vw-statusbar">
+                <div class="vw-status-chip">
+                  <i class="fi fi-rr-info"></i>
+                  <span id="excelStatusText">Ready</span>
+                </div>
+                <div class="vw-status-chip" style="margin-left:auto; gap:8px;">
+                  <span class="vw-autosave-label" id="excelAutoSaveLabel"></span>
+                  <span class="vw-modified-badge" id="excelModifiedBadge">
+                    <i class="fi fi-rr-pencil" style="font-size:9px;"></i> Unsaved
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-ppt">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-presentation" style="color:#ea580c"></i>
+                <span class="vw-filename" id="pptFilename">No file loaded</span>
+                <span class="vw-meta" id="pptMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="pptFileInput">
+                  <i class="fi fi-rr-upload"></i> Open PPT
+                </label>
+                <input type="file" id="pptFileInput" accept=".pptx" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="pptPrev" disabled>
+                  <i class="fi fi-rr-angle-left"></i> Prev
+                </button>
+                <span class="ppt-slide-counter" id="pptCounter">— / —</span>
+                <button class="vw-btn vw-btn-ghost" id="pptNext" disabled>
+                  Next <i class="fi fi-rr-angle-right"></i>
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="pptUndo" disabled title="Undo (Ctrl+Z)">
+                  <i class="fi fi-rr-rotate-left"></i>
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="pptRedo" disabled title="Redo (Ctrl+Y)">
+                  <i class="fi fi-rr-rotate-right"></i>
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="pptFullscreen" title="Fullscreen">
+                  <i class="fi fi-rr-expand"></i> Fullscreen
+                </button>
+                <button class="vw-btn vw-btn-primary" id="pptDownload" disabled>
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+            <div class="vw-drop-zone" id="pptDropZone">
+              <i class="fi fi-rr-presentation" style="color:#ea580c"></i>
+              <h3>Open a PowerPoint file to get started</h3>
+              <p>Supports .pptx format &mdash; Drag &amp; drop or browse</p>
+              <label class="vw-btn vw-btn-primary" for="pptFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse File
+              </label>
+            </div>
+            <div class="ppt-content-area" id="pptContentArea">
+              <div class="ppt-slides-panel" id="pptSlidesPanel"></div>
+              <div class="ppt-main-area">
+                <div class="ppt-slide-card" id="pptSlideCard">
+                  <div class="ppt-slide-title" id="pptSlideTitle" contenteditable="true" spellcheck="false"></div>
+                  <div class="ppt-slide-body" id="pptSlideBody" contenteditable="true" spellcheck="false"></div>
+                  <div class="ppt-slide-num" id="pptSlideNum"></div>
+                </div>
+                <div class="ppt-nav-bar">
+                  <button class="vw-btn vw-btn-ghost" id="pptPrev2">
+                    <i class="fi fi-rr-angle-left"></i>
+                  </button>
+                  <span class="ppt-slide-counter" id="pptCounter2" style="min-width:70px;"></span>
+                  <button class="vw-btn vw-btn-ghost" id="pptNext2">
+                    <i class="fi fi-rr-angle-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="pptStatusText">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-calc">
+          <div class="calc-container">
+            <div class="calc-display-wrap">
+              <div class="calc-expression" id="calcExpr"></div>
+              <div class="calc-result" id="calcRes">0</div>
+            </div>
+            <div class="calc-mode-bar">
+              <span class="calc-mode active" id="calcDeg">DEG</span>
+              <span class="calc-mode" id="calcRad">RAD</span>
+              <div class="ms-auto flex items-center gap-2">
+                <span class="calc-history-toggle" id="calcHistoryBtn" title="History"><i
+                    class="fi fi-rr-time-past"></i></span>
+              </div>
+            </div>
+            <div class="calc-grid">
+              <button class="calc-btn btn-special" data-op="MC">MC</button>
+              <button class="calc-btn btn-special" data-op="MR">MR</button>
+              <button class="calc-btn btn-special" data-op="M+">M+</button>
+              <button class="calc-btn btn-special" data-op="M-">M-</button>
+              <button class="calc-btn btn-special" data-op="MS">MS</button>
+              <button class="calc-btn btn-sci" data-op="sin">sin</button>
+              <button class="calc-btn btn-sci" data-op="cos">cos</button>
+              <button class="calc-btn btn-sci" data-op="tan">tan</button>
+              <button class="calc-btn btn-sci" data-op="sqrt">√</button>
+              <button class="calc-btn btn-sci" data-op="pow">^</button>
+              <button class="calc-btn btn-sci" data-op="log">log</button>
+              <button class="calc-btn btn-sci" data-op="ln">ln</button>
+              <button class="calc-btn btn-sci" data-op="pi">π</button>
+              <button class="calc-btn btn-sci" data-op="e">e</button>
+              <button class="calc-btn btn-sci" data-op="percent">%</button>
+              <button class="calc-btn btn-action" data-op="AC">AC</button>
+              <button class="calc-btn btn-action" data-op="DEL">DEL</button>
+              <button class="calc-btn btn-sci" data-op="(">(</button>
+              <button class="calc-btn btn-sci" data-op=")">)</button>
+              <button class="calc-btn btn-op" data-op="/">÷</button>
+              <button class="calc-btn" data-num="7">7</button>
+              <button class="calc-btn" data-num="8">8</button>
+              <button class="calc-btn" data-num="9">9</button>
+              <button class="calc-btn btn-op" data-op="*">×</button>
+              <button class="calc-btn btn-sci" data-op="fact">n!</button>
+              <button class="calc-btn" data-num="4">4</button>
+              <button class="calc-btn" data-num="5">5</button>
+              <button class="calc-btn" data-num="6">6</button>
+              <button class="calc-btn btn-op" data-op="-">-</button>
+              <button class="calc-btn btn-sci" data-op="inv">1/x</button>
+              <button class="calc-btn" data-num="1">1</button>
+              <button class="calc-btn" data-num="2">2</button>
+              <button class="calc-btn" data-num="3">3</button>
+              <button class="calc-btn btn-op" data-op="+">+</button>
+              <button class="calc-btn btn-sci" data-op="exp">exp</button>
+              <button class="calc-btn" data-num="0">0</button>
+              <button class="calc-btn" data-num=".">.</button>
+              <button class="calc-btn btn-eq" id="calcEquals" colspan="2">=</button>
+              <button class="calc-btn btn-op" data-op="mod">mod</button>
+            </div>
+            <div class="calc-history-panel" id="calcHistory">
+              <div class="calc-history-header">
+                <span>History</span>
+                <button id="calcClearHistory"><i class="fi fi-rr-trash"></i></button>
+              </div>
+              <div class="calc-history-list" id="calcHistoryList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-editor">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-picture" style="color:#0ea5e9"></i>
+                <span class="vw-filename" id="editorFilename">No image loaded</span>
+                <span class="vw-meta" id="editorMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="editorFileInput">
+                  <i class="fi fi-rr-upload"></i> Open Image
+                </label>
+                <input type="file" id="editorFileInput" accept="image/*" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="editorUndo" disabled title="Undo (Ctrl+Z)">
+                  <i class="fi fi-rr-rotate-left"></i>
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="editorRedo" disabled title="Redo (Ctrl+Y)">
+                  <i class="fi fi-rr-rotate-right"></i>
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="editorReset" title="Reset All">
+                  <i class="fi fi-rr-refresh"></i> Reset
+                </button>
+                <button class="vw-btn vw-btn-primary" id="editorDownload" disabled>
+                  <i class="fi fi-rr-download"></i> Save Image
+                </button>
+              </div>
+            </div>
+
+            <div class="vw-drop-zone" id="editorDropZone">
+              <i class="fi fi-rr-picture" style="color:#0ea5e9"></i>
+              <h3>Open an Image to start editing</h3>
+              <p>Supports JPG, PNG, WEBP &mdash; Drag &amp; drop or browse</p>
+              <label class="vw-btn vw-btn-primary" for="editorFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse Image
+              </label>
+            </div>
+
+            <div class="editor-content-area" id="editorContent">
+              <div class="editor-sidebar">
+                <div class="editor-section">
+                  <label class="editor-section-label">Filters</label>
+                  <div class="filter-controls">
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Brightness</span><span id="valBrightness">100%</span></div>
+                      <input type="range" id="filterBrightness" min="0" max="200" value="100">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Contrast</span><span id="valContrast">100%</span></div>
+                      <input type="range" id="filterContrast" min="0" max="200" value="100">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Saturation</span><span id="valSaturate">100%</span></div>
+                      <input type="range" id="filterSaturate" min="0" max="200" value="100">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Grayscale</span><span id="valGrayscale">0%</span></div>
+                      <input type="range" id="filterGrayscale" min="0" max="100" value="0">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Sepia</span><span id="valSepia">0%</span></div>
+                      <input type="range" id="filterSepia" min="0" max="100" value="0">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Blur</span><span id="valBlur">0px</span></div>
+                      <input type="range" id="filterBlur" min="0" max="20" value="0">
+                    </div>
+                    <div class="filter-group">
+                      <div class="filter-label"><span>Hue Rotate</span><span id="valHue">0°</span></div>
+                      <input type="range" id="filterHue" min="0" max="360" value="0">
+                    </div>
+                  </div>
+                </div>
+                <div class="editor-section">
+                  <label class="editor-section-label">Rotate & Flip</label>
+                  <div class="editor-transform-grid">
+                    <button class="vw-btn vw-btn-ghost" id="editRotateL" title="Rotate Left">
+                      <i class="fi fi-rr-rotate-left"></i>
+                    </button>
+                    <button class="vw-btn vw-btn-ghost" id="editRotateR" title="Rotate Right">
+                      <i class="fi fi-rr-rotate-right"></i>
+                    </button>
+                    <button class="vw-btn vw-btn-ghost" id="editFlipH" title="Flip Horizontal">
+                      <i class="fi fi-rr-reflect"></i>
+                    </button>
+                    <button class="vw-btn vw-btn-ghost" id="editFlipV" title="Flip Vertical">
+                      <i class="fi fi-rr-reflect"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-main">
+                <div class="editor-canvas-wrap">
+                  <canvas id="editorCanvas"></canvas>
+                  <img id="editorSourceImg" src="" style="display:none;" />
+                </div>
+              </div>
+            </div>
+
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="editorStatusText">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Audio Player View -->
+        <div class="page-view" id="page-audio">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-music" style="color:#a855f7"></i>
+                <span class="vw-filename" id="audioFilename">No audio loaded</span>
+                <span class="vw-meta" id="audioMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="audioFileInput">
+                  <i class="fi fi-rr-upload"></i> Open Audio
+                </label>
+                <input type="file" id="audioFileInput" accept="audio/*" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="audioLoop" title="Loop">
+                  <i class="fi fi-rr-refresh"></i>
+                </button>
+              </div>
+            </div>
+            <div class="vw-drop-zone" id="audioDropZone">
+              <i class="fi fi-rr-music" style="color:#a855f7"></i>
+              <h3>Load an audio file to play</h3>
+              <p>Supports MP3, WAV, OGG &mdash; Drag &amp; drop or browse</p>
+              <label class="vw-btn vw-btn-primary" for="audioFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse Audio
+              </label>
+            </div>
+            <div class="audio-content-area" id="audioContent">
+              <div class="audio-player-card">
+                <div class="audio-visualizer-wrap">
+                  <canvas id="audioVisualizer"></canvas>
+                  <div class="audio-cover"><i class="fi fi-rr-music"></i></div>
+                </div>
+                <div class="audio-info">
+                  <h2 id="audioTitle">Unknown Track</h2>
+                  <p id="audioArtist">Mega Tools Player</p>
+                </div>
+                <div class="audio-controls-main">
+                  <div class="audio-seek-wrap">
+                    <span id="audioCurrentTime">0:00</span>
+                    <input type="range" id="audioSeekBar" min="0" max="100" value="0">
+                    <span id="audioDuration">0:00</span>
+                  </div>
+                  <div class="audio-btns">
+                    <button class="audio-btn-circle" id="audioPrev"><i class="fi fi-rr-rewind"></i></button>
+                    <button class="audio-btn-circle btn-play" id="audioPlay"><i class="fi fi-rr-play"></i></button>
+                    <button class="audio-btn-circle" id="audioNext"><i class="fi fi-rr-forward"></i></button>
+                  </div>
+                  <div class="audio-volume-wrap">
+                    <i class="fi fi-rr-volume-low" id="volIcon"></i>
+                    <input type="range" id="audioVolume" min="0" max="100" value="80">
+                  </div>
+                </div>
+                <div class="audio-eq-panel">
+                  <div class="eq-band"><span>60Hz</span><input type="range" class="eq-slider" data-freq="60" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>170Hz</span><input type="range" class="eq-slider" data-freq="170" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>310Hz</span><input type="range" class="eq-slider" data-freq="310" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>1k</span><input type="range" class="eq-slider" data-freq="1000" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>3k</span><input type="range" class="eq-slider" data-freq="3000" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>6k</span><input type="range" class="eq-slider" data-freq="6000" min="-12"
+                      max="12" value="0"></div>
+                  <div class="eq-band"><span>12k</span><input type="range" class="eq-slider" data-freq="12000" min="-12"
+                      max="12" value="0"></div>
+                </div>
+              </div>
+            </div>
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="audioStatusText">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Player View -->
+        <div class="page-view" id="page-video">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-play-alt" style="color:#f43f5e"></i>
+                <span class="vw-filename" id="videoFilename">No video loaded</span>
+                <span class="vw-meta" id="videoMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="videoFileInput">
+                  <i class="fi fi-rr-upload"></i> Open Video
+                </label>
+                <input type="file" id="videoFileInput" accept="video/*" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="vidSpeed" title="Playback Speed">
+                  <span id="vidSpeedText">1.0x</span>
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="vidPip" title="Picture in Picture">
+                  <i class="fi fi-rr-picture"></i>
+                </button>
+              </div>
+            </div>
+            <div class="vw-drop-zone" id="videoDropZone">
+              <i class="fi fi-rr-play-alt" style="color:#f43f5e"></i>
+              <h3>Load a video file to watch</h3>
+              <p>Supports MP4, WEBM, OGG &mdash; Drag &amp; drop or browse</p>
+              <label class="vw-btn vw-btn-primary" for="videoFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse Video
+              </label>
+            </div>
+            <div class="video-content-area" id="videoContent">
+              <div class="video-container" id="videoContainer">
+                <video id="mainVideo" preload="metadata"></video>
+                <div class="video-controls-overlay" id="vidControls">
+                  <div class="vid-progress-area">
+                    <div class="vid-progress-bar" id="vidProgress"></div>
+                  </div>
+                  <div class="vid-controls-row">
+                    <div class="vid-ctrl-left">
+                      <button class="vid-icon-btn" id="vidPlay"><i class="fi fi-rr-play"></i></button>
+                      <button class="vid-icon-btn" id="vidVol"><i class="fi fi-rr-volume-high"></i></button>
+                      <input type="range" id="vidVolSlider" min="0" max="1" step="0.1" value="1">
+                      <span class="vid-time" id="vidTime">00:00 / 00:00</span>
+                    </div>
+                    <div class="vid-ctrl-right">
+                      <button class="vid-icon-btn" id="vidFullscreen"><i class="fi fi-rr-expand"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="videoStatusText">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Maker View -->
+        <div class="page-view" id="page-invoice">
+          <div class="invoice-page">
+            <div class="invoice-sidebar">
+              <div class="sidebar-section">
+                <label>Template Styles</label>
+                <div class="template-selector">
+                  <button class="tm-btn active" data-style="modern">Modern</button>
+                  <button class="tm-btn" data-style="professional">Professional</button>
+                  <button class="tm-btn" data-style="minimal">Minimal</button>
+                </div>
+              </div>
+
+              <div class="sidebar-section">
+                <label>Company Details</label>
+                <input type="text" id="invFrom" placeholder="Company Name">
+                <textarea id="invFromAddr" placeholder="Address"></textarea>
+              </div>
+
+              <div class="sidebar-section">
+                <label>Client Details</label>
+                <input type="text" id="invTo" placeholder="Client Name">
+                <textarea id="invToAddr" placeholder="Address"></textarea>
+              </div>
+
+              <div class="sidebar-section">
+                <label>Invoice Info</label>
+                <div class="input-row">
+                  <input type="text" id="invNumber" placeholder="INV-0001">
+                  <input type="date" id="invDate">
+                </div>
+              </div>
+
+              <div class="sidebar-section">
+                <label>Line Items</label>
+                <div id="invItemsList">
+                  <!-- Items added here -->
+                </div>
+                <button class="inv-add-btn" id="invAddItem">
+                  <i class="fi fi-rr-plus"></i> Add Item
+                </button>
+              </div>
+
+              <div class="sidebar-section">
+                <label>Taxes & Notes</label>
+                <input type="number" id="invTax" placeholder="Tax %" value="0">
+                <textarea id="invNotes" placeholder="Notes..."></textarea>
+              </div>
+            </div>
+
+            <div class="invoice-preview-area">
+              <div class="preview-toolbar">
+                <button class="vw-btn vw-btn-primary" id="invPrint">
+                  <i class="fi fi-rr-print"></i> Print / PDF
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="invReset">
+                  <i class="fi fi-rr-refresh"></i> Clear All
+                </button>
+              </div>
+
+              <div class="invoice-canvas-scroll">
+                <div class="invoice-canvas modern" id="invoiceCanvas">
+                  <!-- Preview rendered here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- XML Viewer View -->
+        <div class="page-view" id="page-xml">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-brackets-curly" style="color:#fbbf24"></i>
+                <span class="vw-filename" id="xmlFilename">No file loaded</span>
+                <span class="vw-meta" id="xmlMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="xmlFileInput">
+                  <i class="fi fi-rr-upload"></i> Open XML
+                </label>
+                <input type="file" id="xmlFileInput" accept=".xml" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="xmlFormat" title="Format XML">
+                  <i class="fi fi-rr-align-left"></i> Format
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="xmlMinify" title="Minify XML">
+                  <i class="fi fi-rr-compress"></i> Minify
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-primary" id="xmlDownload" disabled>
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+
+            <div class="vw-drop-zone" id="xmlDropZone">
+              <i class="fi fi-rr-brackets-curly" style="color:#fbbf24"></i>
+              <h3>Open an XML file to view and edit</h3>
+              <p>Drag &amp; drop your file here, or click to browse</p>
+              <label class="vw-btn vw-btn-primary" for="xmlFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse XML
+              </label>
+            </div>
+
+            <div class="xml-editor-area" id="xmlEditorArea">
+              <div class="xml-ln" id="xmlLineNumbers"></div>
+              <textarea id="xmlCodeInput" spellcheck="false" placeholder="Paste or type XML here..."></textarea>
+            </div>
+
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="xmlStatusText">Ready</span>
+              </div>
+              <div class="vw-status-chip ms-auto">
+                <span id="xmlStats">Lines: 0 | Size: 0B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JSON Editor View -->
+        <div class="page-view" id="page-json">
+          <div class="vw-page">
+            <div class="vw-toolbar">
+              <div class="vw-file-info">
+                <i class="fi fi-rr-square-code" style="color:#6366f1"></i>
+                <span class="vw-filename" id="jsonFilename">No file loaded</span>
+                <span class="vw-meta" id="jsonMeta"></span>
+              </div>
+              <div class="vw-actions">
+                <label class="vw-btn vw-btn-ghost" for="jsonFileInput">
+                  <i class="fi fi-rr-upload"></i> Open JSON
+                </label>
+                <input type="file" id="jsonFileInput" accept=".json" hidden />
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-ghost" id="jsonFormat" title="Format JSON">
+                  <i class="fi fi-rr-align-left"></i> Format
+                </button>
+                <button class="vw-btn vw-btn-ghost" id="jsonMinify" title="Minify JSON">
+                  <i class="fi fi-rr-compress"></i> Minify
+                </button>
+                <div class="vw-divider"></div>
+                <button class="vw-btn vw-btn-primary" id="jsonDownload" disabled>
+                  <i class="fi fi-rr-download"></i> Download
+                </button>
+              </div>
+            </div>
+
+            <div class="vw-drop-zone" id="jsonDropZone">
+              <i class="fi fi-rr-square-code" style="color:#6366f1"></i>
+              <h3>Open a JSON file to build or fix</h3>
+              <p>Drag &amp; drop your file here, or click to browse</p>
+              <label class="vw-btn vw-btn-primary" for="jsonFileInput">
+                <i class="fi fi-rr-folder-open"></i> Browse JSON
+              </label>
+            </div>
+
+            <div class="json-editor-area" id="jsonEditorArea">
+              <div class="json-ln" id="jsonLineNumbers"></div>
+              <textarea id="jsonCodeInput" spellcheck="false" placeholder="Paste or type JSON here..."></textarea>
+            </div>
+
+            <div class="vw-statusbar">
+              <div class="vw-status-chip">
+                <i class="fi fi-rr-info"></i>
+                <span id="jsonStatusText">Ready</span>
+              </div>
+              <div class="vw-status-chip ms-auto">
+                <span id="jsonStats">Lines: 0 | Size: 0B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Generator View -->
+        <div class="page-view" id="page-qr">
+          <div class="qr-page">
+            <div class="qr-config-panel">
+              <div class="qr-section">
+                <label>Content (URL or Text)</label>
+                <textarea id="qrText" placeholder="Enter link or text here...">https://google.com</textarea>
+              </div>
+
+              <div class="qr-grid">
+                <div class="qr-section">
+                  <label>Size (px)</label>
+                  <input type="number" id="qrSize" value="300" min="100" max="1000">
+                </div>
+                <div class="qr-section">
+                  <label>Foreground</label>
+                  <input type="color" id="qrColor" value="#000000">
+                </div>
+                <div class="qr-section">
+                  <label>Background</label>
+                  <input type="color" id="qrBg" value="#ffffff">
+                </div>
+              </div>
+
+              <div class="qr-section">
+                <label>Error Correction</label>
+                <select id="qrLevel">
+                  <option value="L">Low (7%)</option>
+                  <option value="M" selected>Medium (15%)</option>
+                  <option value="Q">Quartile (25%)</option>
+                  <option value="H">High (30%)</option>
+                </select>
+              </div>
+
+              <div class="qr-actions-box">
+                <button class="vw-btn vw-btn-primary w-100" id="qrDownload">
+                  <i class="fi fi-rr-download"></i> Download PNG
+                </button>
+                <button class="vw-btn vw-btn-ghost w-100" id="qrReset">
+                  <i class="fi fi-rr-refresh"></i> Reset Options
+                </button>
+              </div>
+            </div>
+
+            <div class="qr-preview-panel">
+              <div class="qr-card">
+                <div id="qrCanvasWrap">
+                  <canvas id="qrCanvas"></canvas>
+                </div>
+                <p>Real-time Preview</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-view" id="page-settings">
+          <div class="blank-page"></div>
+        </div>
+
+      </main>
+
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="assets/js/ppt.js"></script>
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/editor.js"></script>
+    <script src="assets/js/audio.js"></script>
+    <script src="assets/js/video.js"></script>
+    <script src="assets/js/invoice.js"></script>
+    <script src="assets/js/xml.js"></script>
+    <script src="assets/js/json.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="assets/js/qr.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/csv.js"></script>
+    <script src="assets/js/pdf.js"></script>
+    <script src="assets/js/excel.js"></script>
+    <script src="assets/js/ppt.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/donate.js"></script>
+    <script>
+      (function () {
+        const clock = document.getElementById('statusClock');
+        function tick() {
+          const now = new Date();
+          clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+    </script>
+
+    <div class="modal-overlay" id="donateModal">
+      <div class="donate-card">
+        <div class="donate-header">
+          <h3>Support Mega Tools</h3>
+          <p>Every contribution helps us keep the tools free and growing!</p>
+          <button class="close-modal" id="closeDonate">&times;</button>
+        </div>
+        <div class="donate-body">
+          <div class="crypto-item">
+            <div class="crypto-info">
+              <span class="crypto-name">Bitcoin (BTC)</span>
+              <span class="crypto-address">bc1qdrsd8svxkygus48qxwqfa49kl8qseqn02rjk7a</span>
+            </div>
+            <button class="copy-btn" data-copy="bc1qdrsd8svxkygus48qxwqfa49kl8qseqn02rjk7a"><i class="fi fi-rr-copy"></i></button>
+          </div>
+          <div class="crypto-item">
+            <div class="crypto-info">
+              <span class="crypto-name">Ethereum / BSC (EVM)</span>
+              <span class="crypto-address">0x21e87B92A935027CA97Be70346C26d4d854CB056</span>
+            </div>
+            <button class="copy-btn" data-copy="0x21e87B92A935027CA97Be70346C26d4d854CB056"><i class="fi fi-rr-copy"></i></button>
+          </div>
+          <div class="crypto-item">
+            <div class="crypto-info">
+              <span class="crypto-name">Solana (SOL)</span>
+              <span class="crypto-address">HgrMRQ57EPpA8G4j4ygXtqJfGdVNbcca9eEHsj7gaNTD</span>
+            </div>
+            <button class="copy-btn" data-copy="HgrMRQ57EPpA8G4j4ygXtqJfGdVNbcca9eEHsj7gaNTD"><i class="fi fi-rr-copy"></i></button>
+          </div>
+          <div class="crypto-item">
+            <div class="crypto-info">
+              <span class="crypto-name">Tron (TRX)</span>
+              <span class="crypto-address">TBXokb9JiZfEgq2MEqHQ5rt92XsVFgqgBY</span>
+            </div>
+            <button class="copy-btn" data-copy="TBXokb9JiZfEgq2MEqHQ5rt92XsVFgqgBY"><i class="fi fi-rr-copy"></i></button>
+          </div>
+        </div>
+        <div class="donate-footer">
+          <p>Thank you for your generosity! ❤️</p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <footer class="dev-footer">
+      <div class="dev-note">
+        <span>Code by Shaheel Hassan</span>
+        <div class="dev-links">
+          <a href="https://linkedin.com/in/shaheelhassan" target="_blank" title="LinkedIn"><i
+              class="fi fi-brands-linkedin"></i></a>
+          <a href="https://github.com/shaheelhassan" target="_blank" title="GitHub"><i
+              class="fi fi-brands-github"></i></a>
+          <a href="https://behance.net/shaheelhassan" target="_blank" title="Behance"><i
+              class="fi fi-brands-behance"></i></a>
+        </div>
+      </div>
+    </footer>
+</body>
+
+</html>

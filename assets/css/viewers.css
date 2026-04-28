@@ -1,0 +1,241 @@
+.vw-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vw-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.vw-file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.vw-file-info .fi {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.vw-filename {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.vw-meta {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.vw-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.vw-btn .fi {
+  font-size: 16px;
+}
+
+.vw-btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.vw-btn-ghost:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.vw-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.vw-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.vw-btn-danger {
+  background: transparent;
+  border-color: #fecaca;
+  color: #ef4444;
+}
+
+.vw-btn-danger:hover {
+  background: #fef2f2;
+}
+
+.vw-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.vw-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.vw-drop-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 240px;
+  text-align: center;
+  padding: 40px;
+}
+
+.vw-drop-zone:hover,
+.vw-drop-zone.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.vw-drop-zone .fi {
+  font-size: 52px;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.vw-drop-zone:hover .fi,
+.vw-drop-zone.drag-over .fi {
+  color: var(--accent);
+}
+
+.vw-drop-zone h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.vw-drop-zone p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vw-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  height: 32px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.vw-status-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vw-status-chip .fi {
+  font-size: 13px;
+}
+
+.vw-autosave-label {
+  font-size: 11px;
+  color: #16a34a;
+  font-weight: 500;
+  display: none;
+}
+
+.vw-autosave-label.show {
+  display: inline;
+}
+
+.vw-modified-badge {
+  background: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fcd34d;
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  display: none;
+}
+
+.vw-modified-badge.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vw-zoom-display {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 42px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .vw-toolbar {
+    padding: 12px 16px;
+  }
+
+  .vw-filename {
+    max-width: 140px;
+  }
+
+  .vw-drop-zone {
+    margin: 16px;
+    padding: 24px 16px;
+  }
+}

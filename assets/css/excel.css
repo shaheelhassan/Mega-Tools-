@@ -1,0 +1,222 @@
+.excel-sheets-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 16px 0;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.excel-sheets-bar::-webkit-scrollbar {
+  height: 3px;
+}
+
+.excel-sheets-bar::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+.excel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: var(--transition);
+  position: relative;
+  top: 1px;
+  line-height: 1;
+}
+
+.excel-tab:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.excel-tab.active {
+  background: var(--bg-primary);
+  color: var(--accent);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.excel-tab .fi {
+  font-size: 14px;
+}
+
+.excel-table-area {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.excel-table-area.visible {
+  display: flex;
+}
+
+.excel-table-scroll {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg-primary);
+}
+
+.excel-table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.excel-table-scroll::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.excel-table-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.excel-table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 13px;
+}
+
+.excel-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.excel-table thead th.row-num-header {
+  width: 48px;
+  min-width: 48px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  font-size: 11px;
+}
+
+.excel-th-inner {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.excel-th-label {
+  flex: 1;
+  outline: none;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: text;
+  min-width: 60px;
+}
+
+.excel-th-label:focus {
+  color: var(--accent);
+}
+
+.excel-col-del-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.excel-col-del-btn .fi {
+  font-size: 14px;
+}
+
+.excel-col-del-btn:hover {
+  background: #fef2f2;
+}
+
+.excel-table thead th:hover .excel-col-del-btn {
+  display: flex;
+}
+
+.excel-table tbody tr:hover td {
+  background: #f8f9ff;
+}
+
+.excel-table tbody tr.selected td {
+  background: var(--accent-light);
+}
+
+.excel-table tbody td {
+  border: 1px solid var(--border);
+  padding: 0;
+  vertical-align: middle;
+  background: var(--bg-primary);
+  white-space: nowrap;
+}
+
+.excel-table tbody td.row-num {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  width: 48px;
+  min-width: 48px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+.excel-table tbody tr.selected td.row-num {
+  background: #ddd6fe;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.excel-cell {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  outline: none;
+  min-width: 100px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.excel-cell:focus {
+  background: #fffbeb;
+  box-shadow: inset 0 0 0 2px #f59e0b;
+}

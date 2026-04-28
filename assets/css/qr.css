@@ -1,0 +1,102 @@
+.qr-page {
+  flex: 1;
+  display: flex;
+  height: 100%;
+}
+
+.qr-config-panel {
+  width: 360px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.qr-preview-panel {
+  flex: 1;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qr-section label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.qr-section textarea,
+.qr-section input,
+.qr-section select {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.qr-section textarea {
+  height: 100px;
+  resize: none;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.qr-actions-box {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qr-card {
+  background: var(--bg-primary);
+  padding: 40px;
+  border-radius: 32px;
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qr-card p {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#qrCanvasWrap {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  display: inline-block;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 992px) {
+  .qr-page { flex-direction: column; }
+  .qr-config-panel { width: 100%; height: auto; }
+}

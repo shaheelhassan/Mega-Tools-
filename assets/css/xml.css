@@ -1,0 +1,61 @@
+.xml-editor-area {
+  flex: 1;
+  display: flex;
+  background: #1e1e1e;
+  overflow: hidden;
+  position: relative;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  display: none; /* Shown when file loaded */
+}
+
+.xml-editor-area.active {
+  display: flex;
+}
+
+.xml-ln {
+  width: 48px;
+  background: #1e1e1e;
+  border-right: 1px solid #333;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 13px;
+  color: #858585;
+  user-select: none;
+  line-height: 1.5;
+}
+
+#xmlCodeInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #d4d4d4;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  resize: none;
+  outline: none;
+  white-space: pre;
+  overflow: auto;
+}
+
+#xmlCodeInput::placeholder {
+  color: #555;
+}
+
+.xml-editor-area:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.vw-status-chip.ms-auto {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .xml-ln {
+    display: none;
+  }
+}
